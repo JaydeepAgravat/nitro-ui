@@ -218,6 +218,22 @@ namespace margelo::nitro::renderer {
     return _swiftPart.setAccessibilityValueText(accessibilityValueText);
   }
 
+  swift::Optional<swift::Array<::NitroUIRenderer::AccessibilityAction>> HybridViewSpecSwift::getAccessibilityActions() {
+    return _swiftPart.getAccessibilityActions();
+  }
+
+  void HybridViewSpecSwift::setAccessibilityActions(const swift::Optional<swift::Array<::NitroUIRenderer::AccessibilityAction>>& accessibilityActions) {
+    return _swiftPart.setAccessibilityActions(accessibilityActions);
+  }
+
+  swift::Optional<Callback<void(const swift::String&)>> HybridViewSpecSwift::getOnAccessibilityAction() {
+    return _swiftPart.getOnAccessibilityAction();
+  }
+
+  void HybridViewSpecSwift::setOnAccessibilityAction(const swift::Optional<Callback<void(const swift::String&)>>& onAccessibilityAction) {
+    return _swiftPart.setOnAccessibilityAction(onAccessibilityAction);
+  }
+
   // Methods
 
   void HybridViewSpecSwift::setBackgroundColor(const swift::Optional<double>& color) {
@@ -375,6 +391,8 @@ namespace margelo::nitro::renderer {
       clazz.registerHybridProperty("accessibilityValueMax", &HybridViewSpecSwift::getAccessibilityValueMax, &HybridViewSpecSwift::setAccessibilityValueMax);
       clazz.registerHybridProperty("accessibilityValueNow", &HybridViewSpecSwift::getAccessibilityValueNow, &HybridViewSpecSwift::setAccessibilityValueNow);
       clazz.registerHybridProperty("accessibilityValueText", &HybridViewSpecSwift::getAccessibilityValueText, &HybridViewSpecSwift::setAccessibilityValueText);
+      clazz.registerHybridProperty("accessibilityActions", &HybridViewSpecSwift::getAccessibilityActions, &HybridViewSpecSwift::setAccessibilityActions);
+      clazz.registerHybridProperty("onAccessibilityAction", &HybridViewSpecSwift::getOnAccessibilityAction, &HybridViewSpecSwift::setOnAccessibilityAction);
       clazz.registerHybridMethod("setBackgroundColor", &HybridViewSpecSwift::setBackgroundColor);
       clazz.registerHybridMethod("setHidden", &HybridViewSpecSwift::setHidden);
       clazz.registerHybridMethod("setBorderColor", &HybridViewSpecSwift::setBorderColor);

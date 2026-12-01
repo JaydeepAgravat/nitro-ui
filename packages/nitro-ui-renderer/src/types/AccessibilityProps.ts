@@ -1,4 +1,4 @@
-import type { AccessibilityRole } from "../specs/View.nitro"
+import type { AccessibilityAction, AccessibilityRole } from "../specs/View.nitro"
 
 /** What a view is doing, read by screen readers after its label and role. */
 export type AccessibilityState = {
@@ -24,6 +24,12 @@ export type AccessibilityValue = {
   now?: number
   /** Read instead of `now` when set, e.g. "50 percent". */
   text?: string
+}
+
+/** Passed to `onAccessibilityAction` when a screen reader user performs an action. */
+export type AccessibilityActionEvent = {
+  /** The `name` of the action from `accessibilityActions`. */
+  actionName: string
 }
 
 /** Props that describe a view to screen readers such as VoiceOver and TalkBack. */
@@ -54,4 +60,11 @@ export type AccessibilityProps = {
    * Compared field by field, like `accessibilityState`.
    */
   accessibilityValue?: AccessibilityValue
+  /**
+   * Actions screen reader users can perform, such as `{ name: 'increment' }` on an adjustable view
+   * or `{ name: 'delete', label: 'Delete message' }`. Requires `onAccessibilityAction`.
+   */
+  accessibilityActions?: readonly AccessibilityAction[]
+  /** Called when a screen reader user performs one of `accessibilityActions`. */
+  onAccessibilityAction?: (event: AccessibilityActionEvent) => void
 }

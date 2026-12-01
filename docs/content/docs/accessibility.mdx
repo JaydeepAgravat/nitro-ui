@@ -97,6 +97,35 @@ The renderer compares the object field by field, like `style`, so an inline obje
 
 Like `accessibilityState`, the object is compared field by field.
 
+## Add actions
+
+`accessibilityActions` lists what a screen reader user can do with a view, and `onAccessibilityAction` receives the action's name. These names map to the platform's own actions: `activate`, `increment`, `decrement`, `longpress`, `escape`, `magicTap`, `expand` and `collapse`. Any other name is a custom action that screen readers offer in their actions menu, read as its `label`.
+
+```tsx
+const actions = [
+  { name: 'increment' },
+  { name: 'decrement' },
+  { name: 'delete', label: 'Delete alarm' },
+]
+
+<View
+  accessible
+  accessibilityRole="adjustable"
+  accessibilityLabel="Snooze"
+  accessibilityValue={{ text: `${minutes} minutes` }}
+  accessibilityActions={actions}
+  onAccessibilityAction={(event) => {
+    if (event.actionName === 'increment') setMinutes(minutes + 1)
+    if (event.actionName === 'decrement') setMinutes(minutes - 1)
+    if (event.actionName === 'delete') deleteAlarm()
+  }}
+>
+  <Text>{`Snooze ${minutes} min`}</Text>
+</View>
+```
+
+The renderer compares actions by name and label, so an inline array or handler doesn't call native on every render. On iOS, `View` and `Text` handle the standard actions. Other components get custom actions only.
+
 ## Props
 
 | Prop | Type | iOS | Android |
@@ -108,3 +137,4 @@ Like `accessibilityState`, the object is compared field by field.
 | `accessibilityState` | `AccessibilityState` | Traits, value, and expanded status on iOS 18 | Node enabled, selected, checked, expand actions, state description |
 | `accessibilityHidden` | `boolean` | `accessibilityElementsHidden` | Important for accessibility, no, hiding descendants |
 | `accessibilityValue` | `AccessibilityValue` | `accessibilityValue` | Node range info, or state description for `text` |
+| `accessibilityActions`, `onAccessibilityAction` | `AccessibilityAction[]`, function | Standard actions and `accessibilityCustomActions` | Node actions |

@@ -6,7 +6,7 @@ import type { LayoutStyleProps } from "./types/LayoutStyleProps";
 import type { View } from "./specs/View.nitro";
 import type { ColorValue } from "./ColorValue";
 import type { AccessibilityProps } from "./types/AccessibilityProps";
-import { applyAccessibilityState, applyAccessibilityValue } from "./AccessibilityPropSetters";
+import { applyAccessibilityActionHandler, applyAccessibilityActions, applyAccessibilityState, applyAccessibilityValue } from "./AccessibilityPropSetters";
 
 export type ViewProps<Background = ColorValue> = AccessibilityProps & {
   layout?: LayoutStyleProps;
@@ -52,4 +52,6 @@ export const viewPropsSetters: {
     view.accessibilityHidden = value ?? false
   },
   accessibilityValue: applyAccessibilityValue,
+  accessibilityActions: applyAccessibilityActions,
+  onAccessibilityAction: applyAccessibilityActionHandler,
 };
