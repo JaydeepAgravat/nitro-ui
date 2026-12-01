@@ -131,6 +131,8 @@ namespace margelo::nitro::renderer {
     void setAccessibilityActions(const jni::local_ref<JOptional<jni::JArrayClass<JAccessibilityAction>>>& accessibilityActions);
     jni::local_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_void_std__string::JavaPart>>> getOnAccessibilityAction();
     void setOnAccessibilityAction(const jni::local_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_void_std__string::JavaPart>>>& onAccessibilityAction);
+    jboolean getAccessibilityViewIsModal();
+    void setAccessibilityViewIsModal(jboolean accessibilityViewIsModal);
 
   public:
     // Methods

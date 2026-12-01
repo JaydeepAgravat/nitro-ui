@@ -372,6 +372,15 @@ open class HybridViewSpec_cxx {
     __implementation.onAccessibilityAction = onAccessibilityAction.map { $0 }
   }
 
+  public final func getAccessibilityViewIsModal() -> Bool {
+    let value = __implementation.accessibilityViewIsModal
+    return value
+  }
+
+  public final func setAccessibilityViewIsModal(accessibilityViewIsModal: Bool) -> Void {
+    __implementation.accessibilityViewIsModal = accessibilityViewIsModal
+  }
+
   // Methods
 
   public final func setBackgroundColor(color: Double?) -> bridge.Result_void {

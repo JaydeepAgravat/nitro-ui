@@ -126,6 +126,27 @@ const actions = [
 
 The renderer compares actions by name and label, so an inline array or handler doesn't call native on every render. On iOS, `View` and `Text` handle the standard actions. Other components get custom actions only.
 
+## Contain a custom alert
+
+`accessibilityViewIsModal` makes screen readers ignore the view's siblings while it's shown, so focus stays inside a custom alert or overlay. Render the view as a sibling of the content it covers. On Android, the view's `accessibilityLabel` also becomes its pane title, which TalkBack announces when it appears.
+
+```tsx
+<View layout={{ flex: 1 }}>
+  <Inbox />
+  {confirming && (
+    <View
+      accessibilityViewIsModal
+      accessibilityLabel="Delete message?"
+      layout={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }}
+    >
+      <ConfirmDialog />
+    </View>
+  )}
+</View>
+```
+
+Navigation sheets and modal screens are already modal to screen readers on both platforms.
+
 ## Props
 
 | Prop | Type | iOS | Android |
@@ -138,3 +159,4 @@ The renderer compares actions by name and label, so an inline array or handler d
 | `accessibilityHidden` | `boolean` | `accessibilityElementsHidden` | Important for accessibility, no, hiding descendants |
 | `accessibilityValue` | `AccessibilityValue` | `accessibilityValue` | Node range info, or state description for `text` |
 | `accessibilityActions`, `onAccessibilityAction` | `AccessibilityAction[]`, function | Standard actions and `accessibilityCustomActions` | Node actions |
+| `accessibilityViewIsModal` | `boolean` | `accessibilityViewIsModal` | Hides siblings from accessibility, pane title |

@@ -44,6 +44,7 @@ public protocol HybridViewSpec_protocol: HybridViewSpec_base, HybridObject, View
   var accessibilityValueText: String? { get set }
   var accessibilityActions: [AccessibilityAction]? { get set }
   var onAccessibilityAction: (any Callback<(/* actionName */ String), Void>)? { get set }
+  var accessibilityViewIsModal: Bool { get set }
 
   // Methods
   func setBackgroundColor(color: Double?) throws -> Void

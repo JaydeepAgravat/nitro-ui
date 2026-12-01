@@ -54,4 +54,7 @@ export const viewPropsSetters: {
   accessibilityValue: applyAccessibilityValue,
   accessibilityActions: applyAccessibilityActions,
   onAccessibilityAction: applyAccessibilityActionHandler,
+  accessibilityViewIsModal: (view, value) => {
+    view.accessibilityViewIsModal = value ?? false
+  },
 };

@@ -374,6 +374,11 @@ public extension View {
     }
   }
 
+  var accessibilityViewIsModal: Bool {
+    get { view.accessibilityViewIsModal }
+    set { view.accessibilityViewIsModal = newValue }
+  }
+
   var accessibilityHidden: Bool {
     get { view.accessibilityElementsHidden }
     set { view.accessibilityElementsHidden = newValue }
