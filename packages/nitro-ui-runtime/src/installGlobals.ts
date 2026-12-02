@@ -27,18 +27,20 @@ globalThis.process = {
 const performance = new Performance()
 globalThis.performance = performance
 
+// Like React Native: a delay that isn't a number goes through Number() (the native timers treat NaN as 0),
+// and clearing with anything but a number does nothing.
 const timers = new Timers()
 globalThis.setTimeout = (callback, ms) => {
-  return timers.setTimeout(callback, ms)
+  return timers.setTimeout(callback, typeof ms === 'number' ? ms : Number(ms))
 }
 globalThis.clearTimeout = (timeoutId) => {
-  return timers.clearTimeout(timeoutId)
+  if (typeof timeoutId === 'number') timers.clearTimeout(timeoutId)
 }
 globalThis.setInterval = (callback, ms) => {
-  return timers.setInterval(callback, ms)
+  return timers.setInterval(callback, typeof ms === 'number' ? ms : Number(ms))
 }
-globalThis.clearInterval = (timeoutId) => {
-  return timers.clearInterval(timeoutId)
+globalThis.clearInterval = (intervalId) => {
+  if (typeof intervalId === 'number') timers.clearInterval(intervalId)
 }
 
 globalThis.URL = URL
@@ -51,7 +53,7 @@ globalThis.requestAnimationFrame = (callback) => {
   return animationFrameScheduler.requestAnimationFrame(callback)
 }
 globalThis.cancelAnimationFrame = (handle) => {
-  return animationFrameScheduler.cancelAnimationFrame(handle)
+  if (typeof handle === 'number') animationFrameScheduler.cancelAnimationFrame(handle)
 }
 
 globalThis.console = {
